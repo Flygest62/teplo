@@ -1,333 +1,1688 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="ru" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Заявка | Спортивная комиссия ППО</title>
+    <title>ТЕПЛО — Кафе и ремесленная пекарня в Каспийске | Меню и доставка</title>
+    <meta name="description" content="Завтраки весь день, ремесленный хлеб на закваске, римская пицца и авторские десерты без лишнего сахара. Доставка по Каспийску и самовывоз с ул. Ленина, 27а.">
+    
+    <!-- Шрифты Google Fonts: Playfair Display для заголовков и Inter для интерфейса -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    },
+                    colors: {
+                        cream: {
+                            50: '#FDFBF7',
+                            100: '#F7F2E9',
+                            200: '#EFE5D5',
+                            300: '#E2D0B5',
+                        },
+                        terracotta: {
+                            500: '#C86D51',
+                            600: '#B55A3E',
+                            700: '#98472F',
+                        },
+                        coffee: {
+                            700: '#4A3728',
+                            800: '#36271C',
+                            900: '#241911',
+                        },
+                        sage: {
+                            100: '#EBF0EC',
+                            700: '#3D5A45',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
     <style>
-        :root {
-            --bg-dark: #0f143a;
-            --card-bg: #182052;
-            --gold: #e2b842;
-            --gold-hover: #f3ca52;
-            --text-main: #ffffff;
-            --text-muted: #b0b8d8;
-            --border: #2e3a7a;
-            --input-bg: #101640;
-        }
-
-        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Roboto, sans-serif; }
-        
-        body {
-            background: radial-gradient(circle at top, #1e2869 0%, var(--bg-dark) 100%);
-            color: var(--text-main);
-            min-height: 100vh;
-            display: flex;
-            justify-content: center;
-            padding: 20px 15px;
-        }
-
-        .container {
-            width: 100%;
-            max-width: 560px;
-            background: var(--card-bg);
-            border: 1px solid var(--border);
-            border-radius: 20px;
-            padding: 30px 25px;
-            box-shadow: 0 15px 35px rgba(0,0,0,0.4);
-        }
-
-        .header {
-            text-align: center;
-            margin-bottom: 28px;
-        }
-
-        .logo {
-            width: 110px;
-            height: 110px;
-            border-radius: 50%;
-            object-fit: cover;
-            border: 3px solid var(--gold);
-            box-shadow: 0 0 20px rgba(226, 184, 66, 0.3);
-            margin-bottom: 15px;
-        }
-
-        .header h1 {
-            font-size: 1.45rem;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-            color: var(--gold);
-            margin-bottom: 6px;
-        }
-
-        .header p {
-            font-size: 0.9rem;
-            color: var(--text-muted);
-        }
-
-        .field-group { margin-bottom: 18px; }
-        
-        label {
-            display: block;
-            font-size: 0.92rem;
-            font-weight: 600;
-            margin-bottom: 7px;
-            color: #e6e9f8;
-        }
-
-        .req { color: var(--gold); }
-
-        input[type="text"], input[type="tel"], input[type="number"], select, textarea {
-            width: 100%;
-            padding: 12px 14px;
-            background: var(--input-bg);
-            border: 1px solid var(--border);
-            border-radius: 10px;
-            color: var(--text-main);
-            font-size: 0.95rem;
-            transition: border-color 0.2s;
-        }
-
-        input:focus, select:focus, textarea:focus {
-            outline: none;
-            border-color: var(--gold);
-        }
-
-        textarea { resize: vertical; min-height: 80px; }
-
-        /* Радио-кнопки в виде плашек (для размеров, курса и т.д.) */
-        .chips-group {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-        }
-
-        .chip-label {
-            cursor: pointer;
-            padding: 9px 15px;
-            background: var(--input-bg);
-            border: 1px solid var(--border);
-            border-radius: 8px;
-            font-size: 0.9rem;
-            font-weight: 500;
-            transition: all 0.2s;
-            user-select: none;
-        }
-
-        .chip-input { display: none; }
-        .chip-input:checked + .chip-label {
-            background: var(--gold);
-            color: #0f143a;
-            border-color: var(--gold);
-            font-weight: 700;
-        }
-
-        /* Чекбоксы */
-        .checkbox-wrap {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            cursor: pointer;
-            font-size: 0.9rem;
-            color: var(--text-muted);
-        }
-
-        .checkbox-wrap input {
-            width: 18px;
-            height: 18px;
-            accent-color: var(--gold);
-        }
-
-        .btn-submit {
-            width: 100%;
-            padding: 14px;
-            margin-top: 10px;
-            background: linear-gradient(135deg, var(--gold) 0%, #c89b28 100%);
-            color: #0f143a;
-            border: none;
-            border-radius: 12px;
-            font-size: 1.05rem;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-            cursor: pointer;
-            transition: transform 0.15s, box-shadow 0.2s;
-        }
-
-        .btn-submit:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 6px 20px rgba(226, 184, 66, 0.35);
-        }
-
-        .btn-submit:disabled {
-            opacity: 0.6;
-            cursor: not-allowed;
-            transform: none;
-        }
-
-        .success-screen {
+        /* Плавные кастомные скроллбары для панели навигации и корзины */
+        .no-scrollbar::-webkit-scrollbar {
             display: none;
-            text-align: center;
-            padding: 30px 10px;
         }
-
-        .success-screen h2 { color: var(--gold); margin-bottom: 10px; }
-        .success-screen p { color: var(--text-muted); margin-bottom: 20px; }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        
+        /* Анимация появления карточек и тостов */
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-up {
+            animation: fadeUp 0.35s ease-out forwards;
+        }
+        
+        /* Учет высоты sticky-шапки при переходе по якорям */
+        section[id] {
+            scroll-margin-top: 130px;
+        }
     </style>
 </head>
-<body>
+<body class="bg-cream-50 text-coffee-900 font-sans antialiased selection:bg-terracotta-500 selection:text-white">
 
-<div class="container">
-    <div class="header">
-        <img src="logo.png" alt="Спортивная комиссия ППО" class="logo" onerror="this.style.display='none'">
-        <h1 id="form-title">Заявка в Спортивную комиссию</h1>
-        <p id="form-subtitle">Первичная профсоюзная организация</p>
+    <!-- Верхняя информационная полоса с контактами и адресом -->
+    <div class="bg-coffee-900 text-cream-100 text-xs sm:text-sm py-2.5 px-4 border-b border-coffee-800">
+        <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+            <div class="flex flex-wrap items-center gap-x-5 gap-y-1">
+                <a href="https://yandex.ru/maps/?text=Каспийск,+улица+Ленина,+27А" target="_blank" rel="noopener noreferrer" 
+                   class="inline-flex items-center gap-1.5 hover:text-terracotta-500 transition-colors" title="Открыть маршрут в Яндекс.Картах">
+                    <svg class="w-4 h-4 text-terracotta-500 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+                    </svg>
+                    <span class="underline decoration-cream-300/40 underline-offset-2">г. Каспийск, ул. Ленина, 27а</span>
+                </a>
+                <span class="inline-flex items-center gap-1.5 text-cream-300">
+                    <svg class="w-4 h-4 text-terracotta-500 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                    </svg>
+                    Ежедневно: 08:00 – 23:00
+                </span>
+            </div>
+            <div class="flex items-center gap-4">
+                <a href="tel:+79382060606" class="font-semibold hover:text-terracotta-500 transition-colors">
+                    +7 (938) 206-06-06
+                </a>
+            </div>
+        </div>
     </div>
 
-    <form id="dynamic-form">
-        <div id="fields-container"></div>
-        <button type="submit" class="btn-submit" id="submit-btn">Отправить заявку</button>
-    </form>
+    <!-- Липкая (Sticky) основная шапка и навигация по категориям -->
+    <header class="sticky top-0 z-40 bg-cream-50/95 backdrop-blur-md border-b border-cream-200 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between gap-4">
+            <!-- Логотип -->
+            <a href="#" class="flex items-center gap-3 group">
+                <div class="w-10 h-10 rounded-2xl bg-terracotta-500 text-white flex items-center justify-center shadow-sm group-hover:bg-terracotta-600 transition-colors">
+                    <!-- Иконка колоска / пекарни -->
+                    <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v18m0-14c-2.5 0-4.5-1.5-4.5-3.5C9.5 3.5 12 5 12 7zm0 0c2.5 0 4.5-1.5 4.5-3.5C14.5 3.5 12 5 12 7zm0 5c-2.5 0-4.5-1.5-4.5-3.5C9.5 8.5 12 10 12 12zm0 0c2.5 0 4.5-1.5 4.5-3.5C14.5 8.5 12 10 12 12zm0 5c-2.5 0-4.5-1.5-4.5-3.5C9.5 13.5 12 15 12 17zm0 0c2.5 0 4.5-1.5 4.5-3.5C14.5 13.5 12 15 12 17z"/>
+                    </svg>
+                </div>
+                <div>
+                    <span class="block font-serif text-xl sm:text-2xl font-bold tracking-wide text-coffee-900 leading-none">ТЕПЛО</span>
+                    <span class="block text-[11px] sm:text-xs text-coffee-700 mt-0.5">кафе и ремесленная пекарня</span>
+                </div>
+            </a>
 
-    <div class="success-screen" id="success-screen">
-        <h2>✅ Заявка принята!</h2>
-        <p>Данные успешно переданы в Спортивную комиссию ППО.</p>
-        <button class="btn-submit" onclick="location.reload()">Отправить ещё одну</button>
+            <!-- Быстрые ссылки в десктопной шапке -->
+            <nav class="hidden lg:flex items-center gap-6 text-sm font-medium text-coffee-800">
+                <a href="#menu-catalog" class="hover:text-terracotta-600 transition-colors">Меню</a>
+                <a href="#bread-preorder" class="hover:text-terracotta-600 transition-colors">Предзаказ хлеба</a>
+                <a href="#dostavka" class="hover:text-terracotta-600 transition-colors">Доставка и оплата</a>
+                <a href="#events" class="hover:text-terracotta-600 transition-colors">Жизнь кафе</a>
+            </nav>
+
+            <!-- Кнопка открытия корзины -->
+            <button id="open-cart-btn" type="button" 
+                    class="relative inline-flex items-center gap-2.5 bg-terracotta-500 hover:bg-terracotta-600 active:scale-[0.98] text-white font-semibold px-4 py-2.5 rounded-2xl shadow-sm transition-all cursor-pointer">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/>
+                </svg>
+                <span class="hidden sm:inline">Корзина</span>
+                <span id="header-cart-total" class="text-sm font-bold">0 ₽</span>
+                <span id="header-cart-count" class="bg-coffee-900 text-cream-50 text-xs font-bold px-2 py-0.5 rounded-full">0</span>
+            </button>
+        </div>
+
+        <!-- Горизонтальная прокручиваемая панель категорий меню -->
+        <div class="border-t border-cream-200/80 bg-cream-100/70">
+            <div class="max-w-7xl mx-auto px-4">
+                <div id="category-nav" class="flex items-center gap-2 py-2 overflow-x-auto no-scrollbar text-sm font-medium">
+                    <!-- Вкладки категорий рендерятся динамически из JS -->
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero-секция и УТП -->
+    <section class="relative overflow-hidden bg-gradient-to-br from-cream-100 via-cream-50 to-cream-200/60 border-b border-cream-200">
+        <div class="max-w-7xl mx-auto px-4 py-10 sm:py-16 lg:py-20 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <div class="lg:col-span-7 space-y-6">
+                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-sage-100 text-sage-700 text-xs sm:text-sm font-semibold">
+                    <span class="w-2 h-2 rounded-full bg-sage-700 animate-pulse"></span>
+                    Свежий хлеб из подовой печи каждое утро с 08:00
+                </div>
+                
+                <h1 class="font-serif text-3xl sm:text-5xl lg:text-[52px] font-bold text-coffee-900 leading-[1.15]">
+                    Завтраки весь день, ремесленный хлеб на закваске и десерты без лишнего сахара
+                </h1>
+                
+                <p class="text-base sm:text-lg text-coffee-700 max-w-2xl leading-relaxed">
+                    Готовим с душой в самом сердце Каспийска: от сытного дагестанского завтрака и римской пиццы до нежнейших ПП-десертов без белого сахара и глютена. Заказывайте домой или заходите в гости.
+                </p>
+
+                <div class="flex flex-wrap items-center gap-3.5 pt-2">
+                    <a href="#menu-catalog" 
+                       class="inline-flex items-center justify-center gap-2 bg-terracotta-500 hover:bg-terracotta-600 text-white font-semibold px-6 py-3.5 rounded-2xl shadow-md shadow-terracotta-500/20 transition-all">
+                        <span>Смотреть меню</span>
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+                        </svg>
+                    </a>
+                    <a href="#dostavka" 
+                       class="inline-flex items-center justify-center gap-2 bg-white hover:bg-cream-100 text-coffee-900 border border-cream-300 font-semibold px-6 py-3.5 rounded-2xl transition-all">
+                        <span>Условия доставки</span>
+                    </a>
+                </div>
+
+                <!-- Ключевые преимущества -->
+                <div class="grid grid-cols-3 gap-4 pt-4 border-t border-cream-200 max-w-xl">
+                    <div>
+                        <p class="font-serif text-xl sm:text-2xl font-bold text-terracotta-600">08:00–23:00</p>
+                        <p class="text-xs sm:text-sm text-coffee-700">Завтраки весь день</p>
+                    </div>
+                    <div>
+                        <p class="font-serif text-xl sm:text-2xl font-bold text-terracotta-600">100%</p>
+                        <p class="text-xs sm:text-sm text-coffee-700">Живая закваска</p>
+                    </div>
+                    <div>
+                        <p class="font-serif text-xl sm:text-2xl font-bold text-terracotta-600">от 1 500 ₽</p>
+                        <p class="text-xs sm:text-sm text-coffee-700">Бесплатная доставка</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Декоративная SVG-композиция пекарни (мгновенная загрузка без внешних фото) -->
+            <div class="lg:col-span-5 flex justify-center">
+                <div class="relative w-full max-w-md bg-white/80 backdrop-blur-sm p-6 sm:p-8 rounded-3xl border border-cream-200 shadow-xl shadow-coffee-900/5">
+                    <svg viewBox="0 0 400 320" class="w-full h-auto" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <!-- Теплый фоновый круг -->
+                        <circle cx="200" cy="165" r="130" fill="#F7F2E9"/>
+                        <circle cx="200" cy="165" r="105" stroke="#E2D0B5" stroke-width="1.5" stroke-dasharray="6 6"/>
+                        
+                        <!-- Ремесленный каравай тартина -->
+                        <path d="M95 195C95 145 140 115 200 115C260 115 305 145 305 195C305 212 288 222 200 222C112 222 95 212 95 195Z" fill="#C86D51"/>
+                        <path d="M105 190C105 148 145 123 200 123C255 123 295 148 295 190" stroke="#E2D0B5" stroke-width="3" stroke-linecap="round"/>
+                        <!-- Надрезы на хлебе (гребень) -->
+                        <path d="M155 138C170 148 180 162 185 178" stroke="#FDFBF7" stroke-width="4" stroke-linecap="round"/>
+                        <path d="M195 133C205 146 212 162 215 178" stroke="#FDFBF7" stroke-width="4" stroke-linecap="round"/>
+                        <path d="M235 140C243 151 248 164 250 176" stroke="#FDFBF7" stroke-width="4" stroke-linecap="round"/>
+                        
+                        <!-- Чашка кофе раф урбеч -->
+                        <rect x="235" y="185" width="76" height="58" rx="14" fill="#4A3728"/>
+                        <path d="M311 198H321C328 198 333 203 333 210V216C333 223 328 228 321 228H311" stroke="#4A3728" stroke-width="6"/>
+                        <ellipse cx="273" cy="185" rx="38" ry="8" fill="#EFE5D5"/>
+                        <!-- Пар над чашкой -->
+                        <path d="M260 165C256 156 264 148 260 139" stroke="#C86D51" stroke-width="3" stroke-linecap="round"/>
+                        <path d="M276 162C272 153 280 145 276 136" stroke="#C86D51" stroke-width="3" stroke-linecap="round"/>
+                        <path d="M292 165C288 156 296 148 292 139" stroke="#C86D51" stroke-width="3" stroke-linecap="round"/>
+
+                        <!-- Круассан слева -->
+                        <path d="M72 224C72 204 94 192 118 192C142 192 164 204 164 224C164 234 148 239 118 239C88 239 72 234 72 224Z" fill="#D98A5F"/>
+                        <path d="M98 195C94 209 94 224 98 237" stroke="#98472F" stroke-width="2.5" stroke-linecap="round"/>
+                        <path d="M138 195C142 209 142 224 138 237" stroke="#98472F" stroke-width="2.5" stroke-linecap="round"/>
+
+                        <!-- Веточка розмарина / листья -->
+                        <path d="M140 85C165 72 195 72 220 85" stroke="#3D5A45" stroke-width="3" stroke-linecap="round"/>
+                        <circle cx="162" cy="75" r="4" fill="#3D5A45"/>
+                        <circle cx="180" cy="72" r="4" fill="#3D5A45"/>
+                        <circle cx="198" cy="75" r="4" fill="#3D5A45"/>
+                    </svg>
+                    <div class="mt-4 flex items-center justify-between bg-cream-50 p-3.5 rounded-2xl border border-cream-200">
+                        <div>
+                            <p class="text-xs text-coffee-700">Хит утреннего меню</p>
+                            <p class="font-semibold text-coffee-900">Дагестанский завтрак + Раф Урбеч</p>
+                        </div>
+                        <span class="font-bold text-terracotta-600 text-sm whitespace-nowrap">920 ₽</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Панель поиска и умных фильтров -->
+    <section id="menu-catalog" class="max-w-7xl mx-auto px-4 pt-8 pb-4">
+        <div class="bg-white p-4 sm:p-6 rounded-3xl border border-cream-200 shadow-sm space-y-4">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                <div>
+                    <h2 class="font-serif text-2xl sm:text-3xl font-bold text-coffee-900">Меню кафе «Тепло»</h2>
+                    <p class="text-sm text-coffee-700 mt-0.5">Все цены указаны в рублях (₽), добавлен точный вес и объём порций</p>
+                </div>
+
+                <!-- Поле быстрого поиска -->
+                <div class="relative w-full md:w-80 lg:w-96">
+                    <input id="search-input" type="text" placeholder="Поиск по названию или составу..." 
+                           class="w-full pl-10 pr-10 py-2.5 bg-cream-50 border border-cream-300 rounded-2xl text-sm text-coffee-900 placeholder-coffee-700/60 focus:outline-none focus:ring-2 focus:ring-terracotta-500 focus:border-transparent transition-all">
+                    <svg class="w-4 h-4 text-coffee-700 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                    </svg>
+                    <button id="clear-search-btn" type="button" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-coffee-700 hover:text-terracotta-600 p-1">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Теги фильтрации -->
+            <div id="filter-tags" class="flex flex-wrap items-center gap-2 pt-1">
+                <button data-filter="all" class="filter-btn active px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-coffee-900 text-white transition-all cursor-pointer">
+                    Все блюда
+                </button>
+                <button data-filter="hit" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-medium bg-cream-100 text-coffee-800 hover:bg-cream-200 transition-all cursor-pointer">
+                    🔥 Хиты гостей
+                </button>
+                <button data-filter="gf" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-medium bg-cream-100 text-coffee-800 hover:bg-cream-200 transition-all cursor-pointer">
+                    🌾 Без глютена
+                </button>
+                <button data-filter="sugar-free" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-medium bg-cream-100 text-coffee-800 hover:bg-cream-200 transition-all cursor-pointer">
+                    🌿 Без белого сахара
+                </button>
+                <button data-filter="dagestan" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-medium bg-cream-100 text-coffee-800 hover:bg-cream-200 transition-all cursor-pointer">
+                    🏔 Дагестанская кухня
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Контейнер каталога меню -->
+    <main id="menu-container" class="max-w-7xl mx-auto px-4 py-6 space-y-12">
+        <!-- Разделы и карточки блюд рендерятся через JavaScript -->
+    </main>
+
+    <!-- Сообщение, если по фильтру или поиску ничего не найдено -->
+    <div id="empty-search-state" class="hidden max-w-xl mx-auto px-4 py-16 text-center">
+        <div class="w-16 h-16 mx-auto mb-4 rounded-2xl bg-cream-200 text-coffee-700 flex items-center justify-center">
+            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+            </svg>
+        </div>
+        <h3 class="font-serif text-2xl font-bold text-coffee-900">Ничего не найдено</h3>
+        <p class="text-sm text-coffee-700 mt-2">Попробуйте изменить поисковый запрос или сбросить выбранный фильтр.</p>
+        <button id="reset-filters-btn" type="button" class="mt-5 px-5 py-2.5 bg-terracotta-500 text-white text-sm font-semibold rounded-xl hover:bg-terracotta-600 transition-colors cursor-pointer">
+            Сбросить фильтры
+        </button>
     </div>
-</div>
 
-<script>
-    // ==========================================
-    // КОНФИГУРАЦИЯ ФОРМЫ (МЕНЯЙ ПОЛЯ ЗДЕСЬ)
-    // ==========================================
-    const CONFIG = {
-        apiUrl: "http://104.143.218.8:8000/api/submit", // Укажи свой IP/домен с FastAPI
-        formName: "Заявка на экипировку / мероприятие",
-        title: "Заявка на спортивную форму",
-        subtitle: "Спортивная комиссия ППО • Заполните данные ниже"
-    };
+    <!-- Встроенная форма быстрого предзаказа свежего утреннего хлеба -->
+    <section id="bread-preorder" class="max-w-7xl mx-auto px-4 py-10">
+        <div class="bg-coffee-900 text-cream-50 rounded-3xl p-6 sm:p-10 lg:p-12 shadow-xl relative overflow-hidden">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center relative z-10">
+                <div class="lg:col-span-6 space-y-4">
+                    <span class="inline-block px-3 py-1 rounded-full bg-terracotta-500/20 text-terracotta-500 border border-terracotta-500/30 text-xs font-semibold uppercase tracking-wider">
+                        Ремесленная пекарня
+                    </span>
+                    <h2 class="font-serif text-2xl sm:text-4xl font-bold leading-tight">
+                        Предзаказ свежего утреннего хлеба на закваске
+                    </h2>
+                    <p class="text-cream-200 text-sm sm:text-base leading-relaxed">
+                        Мы выпекаем ремесленный хлеб малыми партиями, чтобы он всегда попадал к вам тёплым. Забронируйте любимый тартин, багет или безглютеновый хлеб заранее — отложим к нужному времени на ул. Ленина, 27а или отправим с доставкой.
+                    </p>
+                    <ul class="space-y-2 text-sm text-cream-300 pt-1">
+                        <li class="flex items-center gap-2">
+                            <span class="text-terracotta-500 font-bold">✓</span> 24 часа холодной ферментации без промышленных дрожжей
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <span class="text-terracotta-500 font-bold">✓</span> Утренняя выемка из печи в 08:30 и дневная в 13:00
+                        </li>
+                    </ul>
+                </div>
 
-    // Типы полей: text, tel, number, select, chips, checkbox, textarea
-    const FORM_FIELDS = [
-        { id: "fio", label: "ФИО полностью", type: "text", placeholder: "Магомедов Испай Магомедович", required: true },
-        { id: "faculty", label: "Факультет / Институт", type: "select", required: true, options: [
-            "Инженерно-технологический", "Экономический", "Юридический", "Физико-математический", "Другой"
-        ]},
-        { id: "course_group", label: "Курс и группа", type: "text", placeholder: "2 курс, 204 группа", required: true },
-        { id: "sport", label: "Вид спорта / Секция", type: "select", required: true, options: [
-            "Волейбол", "Футбол", "Баскетбол", "Настольный теннис", "Лёгкая атлетика", "Киберспорт"
-        ]},
-        { id: "size", label: "Размер формы", type: "chips", required: true, options: ["XS", "S", "M", "L", "XL", "2XL", "3XL"] },
-        { id: "jersey_name", label: "Фамилия и номер на форму", type: "text", placeholder: "МАГОМЕДОВ — № 7", required: false },
-        { id: "phone", label: "Номер телефона", type: "tel", placeholder: "+7 (999) 000-00-00", required: true },
-        { id: "telegram", label: "Ник в Telegram", type: "text", placeholder: "@username", required: true },
-        { id: "profsoyuz", label: "Являюсь членом профсоюза (ППО)", type: "checkbox", required: true },
-        { id: "comment", label: "Дополнительный комментарий", type: "textarea", placeholder: "Пожелания или примечания...", required: false }
-    ];
+                <form id="bread-form" class="lg:col-span-6 bg-cream-50 text-coffee-900 p-6 sm:p-8 rounded-2xl space-y-4 shadow-lg">
+                    <h3 class="font-serif text-xl font-bold">Забронировать буханку</h3>
+                    
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                        <div>
+                            <label class="block text-xs font-semibold text-coffee-700 mb-1">Ваше имя *</label>
+                            <input type="text" id="bread-name" required placeholder="Например, Амина"
+                                   class="w-full px-3.5 py-2.5 bg-white border border-cream-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-terracotta-500">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-coffee-700 mb-1">Телефон *</label>
+                            <input type="tel" id="bread-phone" required placeholder="+7 (999) 000-00-00"
+                                   class="w-full px-3.5 py-2.5 bg-white border border-cream-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-terracotta-500">
+                        </div>
+                    </div>
 
-    // ==========================================
-    // ЛОГИКА ГЕНЕРАЦИИ И ОТПРАВКИ
-    // ==========================================
-    document.getElementById("form-title").textContent = CONFIG.title;
-    document.getElementById("form-subtitle").textContent = CONFIG.subtitle;
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                        <div>
+                            <label class="block text-xs font-semibold text-coffee-700 mb-1">Выберите хлеб</label>
+                            <select id="bread-type" class="w-full px-3.5 py-2.5 bg-white border border-cream-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-terracotta-500">
+                                <option value="Тартин классический (550 г — 120 ₽)">Тартин классический (120 ₽)</option>
+                                <option value="Цельнозерновой тартин (550 г — 150 ₽)">Цельнозерновой тартин (150 ₽)</option>
+                                <option value="Безглютеновый хлеб на рисовой закваске (400 г — 200 ₽)">Безглютеновый хлеб (200 ₽)</option>
+                                <option value="Французский багет (250 г — 75 ₽)">Французский багет (75 ₽)</option>
+                                <option value="Зерновой багет (270 г — 75 ₽)">Зерновой багет (75 ₽)</option>
+                                <option value="Чиабатта пшеничная (300 г — 90 ₽)">Чиабатта пшеничная (90 ₽)</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-coffee-700 mb-1">Количество и время</label>
+                            <input type="text" id="bread-time" placeholder="Например: 2 шт. к 10:00"
+                                   class="w-full px-3.5 py-2.5 bg-white border border-cream-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-terracotta-500">
+                        </div>
+                    </div>
 
-    const container = document.getElementById("fields-container");
+                    <button type="submit" 
+                            class="w-full py-3 px-5 bg-terracotta-500 hover:bg-terracotta-600 text-white font-semibold rounded-xl shadow-sm transition-all flex items-center justify-center gap-2 cursor-pointer">
+                        <span>Отправить заявку в WhatsApp</span>
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
+                        </svg>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
 
-    FORM_FIELDS.forEach(field => {
-        const group = document.createElement("div");
-        group.className = "field-group";
+    <!-- Прозрачный блок условий доставки (#dostavka) -->
+    <section id="dostavka" class="max-w-7xl mx-auto px-4 py-10">
+        <div class="bg-white rounded-3xl border border-cream-200 p-6 sm:p-10 shadow-sm">
+            <div class="max-w-2xl mb-8">
+                <span class="text-xs font-bold uppercase tracking-wider text-terracotta-600">Доставка и самовывоз</span>
+                <h2 class="font-serif text-2xl sm:text-4xl font-bold text-coffee-900 mt-1">Условия доставки по Каспийску</h2>
+                <p class="text-sm sm:text-base text-coffee-700 mt-2">
+                    Привозим горячие завтраки, пиццу из печи и свежую выпечку в термосумках каждый день с 08:30 до 22:30.
+                </p>
+            </div>
 
-        if (field.type === "checkbox") {
-            group.innerHTML = `
-                <label class="checkbox-wrap">
-                    <input type="checkbox" name="${field.id}" ${field.required ? "required" : ""}>
-                    <span>${field.label} ${field.required ? '<span class="req">*</span>' : ''}</span>
-                </label>
-            `;
-            container.appendChild(group);
-            return;
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                <div class="p-5 rounded-2xl bg-cream-50 border border-cream-200 space-y-2">
+                    <div class="w-10 h-10 rounded-xl bg-terracotta-500/10 text-terracotta-600 flex items-center justify-center font-bold text-lg">
+                        0 ₽
+                    </div>
+                    <h3 class="font-bold text-coffee-900">Бесплатная доставка</h3>
+                    <p class="text-sm text-coffee-700 leading-relaxed">
+                        При заказе от <strong>1 500 ₽</strong> доставим бесплатно в любой район Каспийска. При заказе до 1 500 ₽ стоимость доставки составит 150 ₽.
+                    </p>
+                </div>
+
+                <div class="p-5 rounded-2xl bg-cream-50 border border-cream-200 space-y-2">
+                    <div class="w-10 h-10 rounded-xl bg-terracotta-500/10 text-terracotta-600 flex items-center justify-center font-bold text-lg">
+                        45 м
+                    </div>
+                    <h3 class="font-bold text-coffee-900">Среднее время</h3>
+                    <p class="text-sm text-coffee-700 leading-relaxed">
+                        Готовим строго под ваш заказ. Среднее время ожидания курьера — <strong>40–55 минут</strong> в зависимости от района и дорожной ситуации.
+                    </p>
+                </div>
+
+                <div class="p-5 rounded-2xl bg-cream-50 border border-cream-200 space-y-2">
+                    <div class="w-10 h-10 rounded-xl bg-terracotta-500/10 text-terracotta-600 flex items-center justify-center font-bold text-lg">
+                        -10%
+                    </div>
+                    <h3 class="font-bold text-coffee-900">Самовывоз из кафе</h3>
+                    <p class="text-sm text-coffee-700 leading-relaxed">
+                        Заберите заказ самостоятельно по адресу <strong>ул. Ленина, 27а</strong> без ожидания в очереди и минимальной суммы заказа.
+                    </p>
+                </div>
+
+                <div class="p-5 rounded-2xl bg-cream-50 border border-cream-200 space-y-2">
+                    <div class="w-10 h-10 rounded-xl bg-terracotta-500/10 text-terracotta-600 flex items-center justify-center font-bold text-lg">
+                        ₽ / 💳
+                    </div>
+                    <h3 class="font-bold text-coffee-900">Удобная оплата</h3>
+                    <p class="text-sm text-coffee-700 leading-relaxed">
+                        Оплата при получении наличными, переводом по СБП или картой в кафе при самовывозе.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Раздел «Анонсы и события» (замена сломанного виджета Failed to fetch) -->
+    <section id="events" class="max-w-7xl mx-auto px-4 py-10">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
+            <div>
+                <span class="text-xs font-bold uppercase tracking-wider text-terracotta-600">Жизнь пекарни</span>
+                <h2 class="font-serif text-2xl sm:text-3xl font-bold text-coffee-900 mt-1">Анонсы и традиции «Тепла»</h2>
+            </div>
+            <a href="https://wa.me/79382060606?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%B1%D1%80%D0%BE%D0%BD%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D1%82%D1%8C%20%D1%81%D1%82%D0%BE%D0%BB%D0%B8%D0%BA%20%D0%B2%20%D0%BA%D0%B0%D1%84%D0%B5%20%D0%A2%D0%B5%D0%BF%D0%BB%D0%BE" 
+               target="_blank" rel="noopener noreferrer"
+               class="inline-flex items-center gap-1.5 text-sm font-semibold text-terracotta-600 hover:text-terracotta-700">
+                <span>Забронировать столик в WhatsApp</span>
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+                </svg>
+            </a>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <article class="bg-white rounded-3xl border border-cream-200 p-6 flex flex-col justify-between shadow-sm">
+                <div>
+                    <span class="inline-block px-3 py-1 rounded-lg bg-cream-100 text-coffee-800 text-xs font-semibold mb-3">
+                        Ежедневно в 08:00
+                    </span>
+                    <h3 class="font-serif text-xl font-bold text-coffee-900">Утренняя выпечка из печи</h3>
+                    <p class="text-sm text-coffee-700 mt-2 leading-relaxed">
+                        К открытию кафе вынимаем хрустящие французские багеты, слоёные круассаны с малиной и маскарпоне, классические канле и тёплые синнабоны.
+                    </p>
+                </div>
+                <div class="mt-5 pt-4 border-t border-cream-100 text-xs font-medium text-terracotta-600">
+                    Идеально к утреннему капучино или рафу на урбече
+                </div>
+            </article>
+
+            <article class="bg-white rounded-3xl border border-cream-200 p-6 flex flex-col justify-between shadow-sm">
+                <div>
+                    <span class="inline-block px-3 py-1 rounded-lg bg-sage-100 text-sage-700 text-xs font-semibold mb-3">
+                        С 08:00 до 23:00
+                    </span>
+                    <h3 class="font-serif text-xl font-bold text-coffee-900">Завтраки без ограничений по времени</h3>
+                    <p class="text-sm text-coffee-700 mt-2 leading-relaxed">
+                        Неважно, проснулись вы в 8 утра или решили позавтракать в 7 вечера — приготовим шакшуку, сырники, кашу тальбина или большой дагестанский завтрак.
+                    </p>
+                </div>
+                <div class="mt-5 pt-4 border-t border-cream-100 text-xs font-medium text-sage-700">
+                    11 видов завтраков в основном меню
+                </div>
+            </article>
+
+            <article class="bg-white rounded-3xl border border-cream-200 p-6 flex flex-col justify-between shadow-sm">
+                <div>
+                    <span class="inline-block px-3 py-1 rounded-lg bg-cream-100 text-coffee-800 text-xs font-semibold mb-3">
+                        Забота о составе
+                    </span>
+                    <h3 class="font-serif text-xl font-bold text-coffee-900">Десерты без белого сахара и глютена</h3>
+                    <p class="text-sm text-coffee-700 mt-2 leading-relaxed">
+                        В нашей витрине всегда есть авторские десерты на натуральных подсластителях и миндальной или рисовой муке — например, фирменный морковный торт и какао-боб.
+                    </p>
+                </div>
+                <div class="mt-5 pt-4 border-t border-cream-100 text-xs font-medium text-terracotta-600">
+                    Используйте фильтр «Без глютена» или «Без белого сахара»
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <!-- Подвал (Footer) -->
+    <footer class="bg-coffee-900 text-cream-200 mt-12 border-t border-coffee-800">
+        <div class="max-w-7xl mx-auto px-4 py-12 grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div class="space-y-3">
+                <span class="font-serif text-2xl font-bold text-white tracking-wide">ТЕПЛО</span>
+                <p class="text-sm text-cream-300 leading-relaxed max-w-sm">
+                    Уютное кафе и ремесленная пекарня в Каспийске. Печём хлеб на живой закваске, готовим завтраки весь день и доставляем тепло в каждый дом.
+                </p>
+            </div>
+
+            <div class="space-y-2.5 text-sm">
+                <h4 class="font-bold text-white uppercase tracking-wider text-xs">Контакты и график</h4>
+                <p>
+                    <a href="https://yandex.ru/maps/?text=Каспийск,+улица+Ленина,+27А" target="_blank" rel="noopener noreferrer" 
+                       class="hover:text-terracotta-500 underline decoration-cream-300/40 underline-offset-4 transition-colors">
+                        г. Каспийск, ул. Ленина, 27а (Построить маршрут)
+                    </a>
+                </p>
+                <p>Режим работы: ежедневно с 08:00 до 23:00</p>
+                <p>
+                    Телефон и WhatsApp: 
+                    <a href="tel:+79382060606" class="font-semibold text-white hover:text-terracotta-500">+7 (938) 206-06-06</a>
+                </p>
+            </div>
+
+            <div class="space-y-3 text-sm">
+                <h4 class="font-bold text-white uppercase tracking-wider text-xs">Быстрый заказ</h4>
+                <p class="text-cream-300">Оформите заказ через корзину на сайте или напишите нам напрямую в мессенджер.</p>
+                <div class="flex flex-wrap gap-3 pt-1">
+                    <a href="https://wa.me/79382060606?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BE%D1%84%D0%BE%D1%80%D0%BC%D0%B8%D1%82%D1%8C%20%D0%B4%D0%BE%D1%81%D1%82%D0%B0%D0%B2%D0%BA%D1%83%20%D0%B8%D0%B7%20%D0%BA%D0%B0%D1%84%D0%B5%20%D0%A2%D0%B5%D0%BF%D0%BB%D0%BE" 
+                       target="_blank" rel="noopener noreferrer"
+                       class="inline-flex items-center gap-2 bg-[#25D366] hover:bg-[#20bd5a] text-coffee-900 font-bold px-4 py-2.5 rounded-xl transition-colors">
+                        <span>Написать в WhatsApp</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="border-t border-coffee-800 py-4 px-4 text-center text-xs text-cream-300/70">
+            © Кафе-пекарня «Тепло», г. Каспийск. Все цены и граммовки актуальны.
+        </div>
+    </footer>
+
+    <!-- Плавающая нижняя кнопка корзины для мобильных устройств -->
+    <div id="mobile-floating-cart" class="fixed bottom-4 inset-x-4 z-30 sm:hidden hidden">
+        <button type="button" onclick="openCartDrawer()" 
+                class="w-full bg-coffee-900 text-white py-3.5 px-5 rounded-2xl shadow-xl flex items-center justify-between font-semibold border border-coffee-700">
+            <span class="flex items-center gap-2">
+                <span id="mobile-cart-badge" class="bg-terracotta-500 text-white text-xs font-bold px-2.5 py-0.5 rounded-full">0</span>
+                <span>Открыть корзину</span>
+            </span>
+            <span id="mobile-cart-total" class="font-bold text-terracotta-500">0 ₽</span>
+        </button>
+    </div>
+
+    <!-- Выдвижная панель корзины (Cart Drawer) -->
+    <div id="cart-backdrop" class="fixed inset-0 bg-coffee-900/60 backdrop-blur-xs z-50 hidden transition-opacity"></div>
+    
+    <aside id="cart-drawer" aria-label="Корзина заказа"
+           class="fixed top-0 right-0 h-full w-full max-w-md bg-cream-50 z-50 shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col">
+        
+        <!-- Шапка корзины -->
+        <div class="p-5 bg-white border-b border-cream-200 flex items-center justify-between">
+            <div>
+                <h2 class="font-serif text-xl font-bold text-coffee-900">Ваш заказ</h2>
+                <p class="text-xs text-coffee-700">Кафе «Тепло», г. Каспийск</p>
+            </div>
+            <div class="flex items-center gap-2">
+                <button id="clear-cart-btn" type="button" class="text-xs text-coffee-700 hover:text-terracotta-600 px-2 py-1 rounded-lg hover:bg-cream-100 transition-colors cursor-pointer">
+                    Очистить
+                </button>
+                <button id="close-cart-btn" type="button" class="p-2 rounded-xl bg-cream-100 text-coffee-900 hover:bg-cream-200 transition-colors cursor-pointer" aria-label="Закрыть корзину">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Тело корзины: список позиций и форма оформления -->
+        <div class="flex-1 overflow-y-auto p-5 space-y-6">
+            <!-- Пустое состояние корзины -->
+            <div id="cart-empty-view" class="py-12 text-center space-y-3">
+                <div class="w-16 h-16 mx-auto rounded-2xl bg-cream-200/70 text-coffee-700 flex items-center justify-center">
+                    <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/>
+                    </svg>
+                </div>
+                <p class="font-serif text-lg font-bold text-coffee-900">Корзина пока пуста</p>
+                <p class="text-xs text-coffee-700 max-w-xs mx-auto">Выберите завтраки, горячие блюда, хлеб на закваске или десерты из меню.</p>
+            </div>
+
+            <!-- Список добавленных блюд -->
+            <div id="cart-items-list" class="space-y-3"></div>
+
+            <!-- Прогресс до бесплатной доставки -->
+            <div id="free-delivery-banner" class="hidden p-3.5 rounded-2xl bg-sage-100 text-sage-700 text-xs font-medium"></div>
+
+            <!-- Форма способа получения -->
+            <div id="checkout-form-section" class="hidden space-y-4 pt-2 border-t border-cream-200">
+                <h3 class="font-bold text-sm text-coffee-900">Способ получения</h3>
+                
+                <div class="grid grid-cols-2 gap-2 p-1 bg-cream-200/70 rounded-xl">
+                    <button type="button" id="mode-delivery-btn" data-mode="delivery"
+                            class="delivery-mode-btn py-2 px-3 rounded-lg text-xs font-bold bg-white text-coffee-900 shadow-xs transition-all cursor-pointer">
+                        🛵 Доставка
+                    </button>
+                    <button type="button" id="mode-pickup-btn" data-mode="pickup"
+                            class="delivery-mode-btn py-2 px-3 rounded-lg text-xs font-semibold text-coffee-700 hover:text-coffee-900 transition-all cursor-pointer">
+                        🏃 Самовывоз
+                    </button>
+                </div>
+
+                <div class="space-y-3">
+                    <div>
+                        <label class="block text-xs font-semibold text-coffee-700 mb-1">Ваше имя *</label>
+                        <input type="text" id="order-name" placeholder="Введите имя"
+                               class="w-full px-3.5 py-2.5 bg-white border border-cream-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-terracotta-500">
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-semibold text-coffee-700 mb-1">Телефон для связи *</label>
+                        <input type="tel" id="order-phone" placeholder="+7 (938) 000-00-00"
+                               class="w-full px-3.5 py-2.5 bg-white border border-cream-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-terracotta-500">
+                    </div>
+
+                    <div id="delivery-address-wrapper">
+                        <label class="block text-xs font-semibold text-coffee-700 mb-1">Адрес доставки в Каспийске *</label>
+                        <input type="text" id="order-address" placeholder="Улица, дом, подъезд, квартира"
+                               class="w-full px-3.5 py-2.5 bg-white border border-cream-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-terracotta-500">
+                    </div>
+
+                    <div id="pickup-info-wrapper" class="hidden p-3 rounded-xl bg-cream-100 text-xs text-coffee-800">
+                        Забрать заказ можно по адресу: <strong>г. Каспийск, ул. Ленина, 27а</strong> (ежедневно 08:00 – 23:00).
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-semibold text-coffee-700 mb-1">Комментарий к заказу</label>
+                        <input type="text" id="order-comment" placeholder="Количество приборов, код домофона и т. д."
+                               class="w-full px-3.5 py-2.5 bg-white border border-cream-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-terracotta-500">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Подвал корзины: итоги и отправка в WhatsApp -->
+        <div id="cart-footer" class="hidden p-5 bg-white border-t border-cream-200 space-y-3">
+            <div class="space-y-1 text-sm">
+                <div class="flex justify-between text-coffee-700">
+                    <span>Сумма блюд:</span>
+                    <span id="summary-subtotal" class="font-semibold">0 ₽</span>
+                </div>
+                <div id="summary-delivery-row" class="flex justify-between text-coffee-700">
+                    <span>Доставка по Каспийску:</span>
+                    <span id="summary-delivery" class="font-semibold">150 ₽</span>
+                </div>
+                <div class="flex justify-between text-base font-bold text-coffee-900 pt-1.5 border-t border-cream-100">
+                    <span>Итого к оплате:</span>
+                    <span id="summary-total" class="text-terracotta-600 text-lg">0 ₽</span>
+                </div>
+            </div>
+
+            <button id="send-whatsapp-btn" type="button"
+                    class="w-full py-3.5 px-4 bg-[#25D366] hover:bg-[#20bd5a] active:scale-[0.99] text-coffee-900 font-bold rounded-2xl shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer">
+                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
+                </svg>
+                <span>Отправить заказ в WhatsApp</span>
+            </button>
+
+            <button id="copy-order-btn" type="button"
+                    class="w-full py-2.5 px-4 bg-cream-100 hover:bg-cream-200 text-coffee-800 text-xs font-semibold rounded-xl transition-colors flex items-center justify-center gap-1.5 cursor-pointer">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3"/>
+                </svg>
+                <span>Скопировать текст заказа</span>
+            </button>
+        </div>
+    </aside>
+
+    <!-- Всплывающее уведомление (Toast) -->
+    <div id="toast-notification" 
+         class="fixed bottom-20 sm:bottom-6 left-1/2 -translate-x-1/2 z-50 bg-coffee-900 text-white text-xs sm:text-sm font-medium px-4 py-3 rounded-2xl shadow-xl border border-coffee-700 opacity-0 pointer-events-none transition-all duration-300 flex items-center gap-2">
+        <span class="w-2 h-2 rounded-full bg-[#25D366]"></span>
+        <span id="toast-message">Добавлено в корзину</span>
+    </div>
+
+    <!-- Логика каталога, фильтров, корзины и WhatsApp -->
+    <script>
+        // ==========================================
+        // 1. БАЗА ДАННЫХ МЕНЮ КАФЕ «ТЕПЛО»
+        // Все тексты вычитаны, опечатки и дубли убраны, добавлены граммовки и теги
+        // ==========================================
+        const WHATSAPP_PHONE = '79382060606';
+        const FREE_DELIVERY_THRESHOLD = 1500;
+        const DELIVERY_FEE = 150;
+        const STORAGE_KEY = 'teplo_cafe_cart_v1';
+
+        const MENU_CATEGORIES = [
+            {
+                id: 'breakfast',
+                title: 'Завтраки весь день',
+                subtitle: 'Готовим с 08:00 до 23:00 — сытные, нежные и полезные утренние блюда',
+                accent: '#C86D51',
+                items: [
+                    {
+                        id: 'br-1',
+                        name: 'Дагестанский завтрак',
+                        weight: '420 г',
+                        price: 520,
+                        desc: 'Традиционная яичница с томатами, домашний рассольный сыр, тёплая лепёшка, урбеч, горный мёд и сливочное масло.',
+                        tags: ['hit', 'dagestan']
+                    },
+                    {
+                        id: 'br-2',
+                        name: 'Английский завтрак',
+                        weight: '480 г',
+                        price: 680,
+                        desc: 'Два жареных яйца, сочные говяжьи колбаски, фасоль в томатном соусе, шампиньоны, томаты черри и тост на закваске.',
+                        tags: ['hit']
+                    },
+                    {
+                        id: 'br-3',
+                        name: 'Полезный завтрак',
+                        weight: '390 г',
+                        price: 650,
+                        desc: 'Сбалансированная тарелка: яйца пашот, спелый авокадо, слабосолёный лосось, микс салатных листьев, огурец и семена тыквы.',
+                        tags: ['gf', 'sugar-free']
+                    },
+                    {
+                        id: 'br-4',
+                        name: 'Большая пышка с говядиной и зеленью',
+                        weight: '320 г',
+                        price: 550,
+                        desc: 'Воздушная румяная пышка с томлёной местной говядиной, свежей кинзой, зелёным луком и нежным сливочным соусом.',
+                        tags: ['hit', 'dagestan']
+                    },
+                    {
+                        id: 'br-5',
+                        name: 'Шакшука с сыром фета',
+                        weight: '350 г',
+                        price: 500,
+                        desc: 'Яйца, томлёные в пряном соусе из спелых томатов, сладкого перца и специй, с сыром фета и хрустящим багетом.',
+                        tags: []
+                    },
+                    {
+                        id: 'br-6',
+                        name: 'Крок-мадам',
+                        weight: '310 г',
+                        price: 630,
+                        desc: 'Горячий сэндвич на ремесленном тартине с говяжьей ветчиной, сыром грюйер, соусом бешамель и глазуньей сверху.',
+                        tags: []
+                    },
+                    {
+                        id: 'br-7',
+                        name: 'Сырники с сезонным вареньем и сметаной',
+                        weight: '260 г',
+                        price: 450,
+                        desc: 'Нежные сырники из фермерского творога с румяной корочкой, фермерской сметаной и домашним вареньем.',
+                        tags: ['hit']
+                    },
+                    {
+                        id: 'br-8',
+                        name: 'Брускетта с креветками, кимчи и гуакамоле',
+                        weight: '240 г',
+                        price: 705,
+                        desc: 'Поджаренный ремесленный хлеб на закваске с кремом гуакамоле, обжаренными тигровыми креветками и пикантным соусом кимчи.',
+                        tags: []
+                    },
+                    {
+                        id: 'br-9',
+                        name: 'Круассан с лососем',
+                        weight: '230 г',
+                        price: 650,
+                        desc: 'Хрустящий слоёный круассан на сливочном масле со слабосолёным лососем, творожным сыром, авокадо и рукколой.',
+                        tags: ['hit']
+                    },
+                    {
+                        id: 'br-10',
+                        name: 'Каша Тальбина',
+                        weight: '300 г',
+                        price: 320,
+                        desc: 'Традиционная восточная каша из ячменной муки на молоке с финиками, горным мёдом и орехами.',
+                        tags: ['dagestan', 'sugar-free']
+                    },
+                    {
+                        id: 'br-11',
+                        name: 'Рис на кокосовом молоке с манго и чиа',
+                        weight: '300 г',
+                        price: 550,
+                        desc: 'Нежная рисовая каша на кокосовом молоке с семенами чиа, пюре и кусочками спелого манго без белого сахара.',
+                        tags: ['gf', 'sugar-free']
+                    }
+                ]
+            },
+            {
+                id: 'hot',
+                title: 'Горячие блюда',
+                subtitle: 'Кавказская классика, сочные стейки, бургеры и домашняя паста',
+                accent: '#98472F',
+                items: [
+                    {
+                        id: 'hot-1',
+                        name: 'Ботишал',
+                        weight: '280 г',
+                        price: 400,
+                        desc: 'Традиционные тонкие лепёшки с начинкой из картофеля и тягучего домашнего творога, щедро смазанные топлёным маслом.',
+                        tags: ['hit', 'dagestan']
+                    },
+                    {
+                        id: 'hot-2',
+                        name: 'Курзе с говядиной и грибами',
+                        weight: '300 г',
+                        price: 600,
+                        desc: 'Домашние дагестанские пельмени ручной лепки с сочной говядиной, ароматными шампиньонами и сметанно-чесночным соусом.',
+                        tags: ['hit', 'dagestan']
+                    },
+                    {
+                        id: 'hot-3',
+                        name: 'Бургер с местной говядиной и фри',
+                        weight: '430 г',
+                        price: 710,
+                        desc: 'Авторская булочка бриошь, бифштекс из отборной дагестанской говядины, сыр чеддер, маринованные огурчики, фирменный соус и картофель фри.',
+                        tags: ['hit']
+                    },
+                    {
+                        id: 'hot-4',
+                        name: 'Филе миньон с картофелем в перечном соусе',
+                        weight: '340 г',
+                        price: 1200,
+                        desc: 'Нежнейшая говяжья вырезка прожарки medium с золотистым молодым картофелем и насыщенным перечным соусом.',
+                        tags: ['gf']
+                    },
+                    {
+                        id: 'hot-5',
+                        name: 'Куриное филе в сливочном птитиме',
+                        weight: '350 г',
+                        price: 665,
+                        desc: 'Сочное филе цыплёнка на гриле с пастой птитим в нежном сливочно-сырном соусе с зеленью.',
+                        tags: []
+                    },
+                    {
+                        id: 'hot-6',
+                        name: 'Паста тальятелле со страчателлой и креветками',
+                        weight: '330 г',
+                        price: 900,
+                        desc: 'Домашняя паста тальятелле с тигровыми креветками, томатами черри, соусом биск и сливочной страчателлой.',
+                        tags: ['hit']
+                    },
+                    {
+                        id: 'hot-7',
+                        name: 'Говяжьи щёчки с картофельным кремом',
+                        weight: '340 г',
+                        price: 845,
+                        desc: 'Томлённые до мягкости говяжьи щёчки в соусе демиглас с воздушным картофельным кремом.',
+                        tags: ['gf']
+                    }
+                ]
+            },
+            {
+                id: 'pizza',
+                title: 'Римская пицца 30×20 см',
+                subtitle: 'Хрустящая снаружи и воздушная внутри основа длительной ферментации',
+                accent: '#B55A3E',
+                items: [
+                    {
+                        id: 'pz-1',
+                        name: 'Пепперони',
+                        weight: '420 г',
+                        price: 700,
+                        desc: 'Хрустящая римская основа, томатный соус из спелых помидоров, тягучая моцарелла и пикантная говяжья пепперони.',
+                        tags: ['hit']
+                    },
+                    {
+                        id: 'pz-2',
+                        name: 'Ветчина говяжья с грибами',
+                        weight: '460 г',
+                        price: 800,
+                        desc: 'Сливочно-томатная основа, моцарелла, нежная говяжья ветчина и свежие обжаренные шампиньоны.',
+                        tags: []
+                    },
+                    {
+                        id: 'pz-3',
+                        name: 'Маргарита со страчателлой',
+                        weight: '450 г',
+                        price: 800,
+                        desc: 'Классический томатный соус, запечённая моцарелла, прохладная сливочная страчателла, базилик и оливковое масло.',
+                        tags: ['hit']
+                    },
+                    {
+                        id: 'pz-4',
+                        name: '4 сыра',
+                        weight: '430 г',
+                        price: 850,
+                        desc: 'Насыщенный сырный квартет: моцарелла, горгонзола с благородной плесенью, пармезан и сливочный чеддер.',
+                        tags: []
+                    },
+                    {
+                        id: 'pz-5',
+                        name: 'Цезарь',
+                        weight: '470 г',
+                        price: 730,
+                        desc: 'Сливочный соус, моцарелла, сочное куриное филе, свежие листья салата айсберг, томаты черри, пармезан и соус Цезарь.',
+                        tags: []
+                    }
+                ]
+            },
+            {
+                id: 'salads-soups',
+                title: 'Салаты и супы',
+                subtitle: 'Лёгкие закуски со свежими овощами и согревающие супы',
+                accent: '#3D5A45',
+                items: [
+                    {
+                        id: 'ss-1',
+                        name: 'Жареные баклажаны с томатами и сливочным муссом',
+                        weight: '270 г',
+                        price: 480,
+                        desc: 'Хрустящие баклажаны в кукурузной панировке, розовые томаты, воздушный творожно-сливочный мусс, кинза и соус сладкий чили.',
+                        tags: ['hit', 'gf']
+                    },
+                    {
+                        id: 'ss-2',
+                        name: 'Салат с ростбифом и жареным картофелем',
+                        weight: '290 г',
+                        price: 600,
+                        desc: 'Нежные ломтики ростбифа, золотистый картофель, микс салатов, маринованные огурчики, черри и горчично-медовая заправка.',
+                        tags: ['gf']
+                    },
+                    {
+                        id: 'ss-3',
+                        name: 'Цезарь с креветками',
+                        weight: '260 г',
+                        price: 650,
+                        desc: 'Обжаренные тигровые креветки, хрустящий романо, томаты черри, перепелиные яйца, пармезан, гренки и фирменный соус Цезарь.',
+                        tags: []
+                    },
+                    {
+                        id: 'ss-4',
+                        name: 'Тыквенный суп со страчателлой и урбечом',
+                        weight: '320 мл',
+                        price: 420,
+                        desc: 'Бархатистый крем-суп из запечённой мускатной тыквы со сливочной страчателлой, дагестанским урбечом и тыквенными семечками.',
+                        tags: ['hit', 'gf', 'dagestan']
+                    },
+                    {
+                        id: 'ss-5',
+                        name: 'Борщ с говядиной',
+                        weight: '350 мл',
+                        price: 450,
+                        desc: 'Наваристый домашний борщ на говяжьем бульоне со свеклой, подаётся со сметаной, зеленью и чесночными гренками.',
+                        tags: []
+                    }
+                ]
+            },
+            {
+                id: 'bread',
+                title: 'Хлеб на живой закваске',
+                subtitle: 'Ремесленный хлеб 24-часовой ферментации без промышленных дрожжей',
+                accent: '#4A3728',
+                items: [
+                    {
+                        id: 'br-bread-1',
+                        name: 'Французский багет',
+                        weight: '250 г',
+                        price: 75,
+                        desc: 'Тонкая хрустящая золотистая корочка и пористый ароматный мякиш на пшеничной закваске.',
+                        tags: ['hit']
+                    },
+                    {
+                        id: 'br-bread-2',
+                        name: 'Зерновой багет',
+                        weight: '270 г',
+                        price: 75,
+                        desc: 'Багет с добавлением обжаренных семян льна, подсолнечника и кунжута.',
+                        tags: []
+                    },
+                    {
+                        id: 'br-bread-3',
+                        name: 'Тартин классический',
+                        weight: '550 г',
+                        price: 120,
+                        desc: 'Наш фирменный подовый каравай с карамелизированной корочкой и влажным крупнопористым мякишем.',
+                        tags: ['hit']
+                    },
+                    {
+                        id: 'br-bread-4',
+                        name: 'Цельнозерновой тартин',
+                        weight: '550 г',
+                        price: 150,
+                        desc: 'Полезный хлеб из цельнозерновой пшеничной муки жернового помола на живой закваске.',
+                        tags: ['sugar-free']
+                    },
+                    {
+                        id: 'br-bread-5',
+                        name: 'Чиабатта пшеничная',
+                        weight: '300 г',
+                        price: 90,
+                        desc: 'Итальянский хлеб высокой влажности с оливковым маслом extra virgin и воздушной структурой.',
+                        tags: []
+                    },
+                    {
+                        id: 'br-bread-6',
+                        name: 'Безглютеновый хлеб на рисовой закваске',
+                        weight: '400 г',
+                        price: 200,
+                        desc: 'Выпекается из рисовой и зелёной гречневой муки с семенами льна и псиллиумом — полностью без глютена и сахара.',
+                        tags: ['gf', 'sugar-free', 'hit']
+                    }
+                ]
+            },
+            {
+                id: 'desserts',
+                title: 'Выпечка и авторские десерты',
+                subtitle: 'Слоёная французская выпечка и десерты с заботой о составе',
+                accent: '#C86D51',
+                items: [
+                    {
+                        id: 'ds-1',
+                        name: 'Синнабон с карамелью',
+                        weight: '180 г',
+                        price: 300,
+                        desc: 'Мягкая сдобная булочка с ароматной корицей, шапкой из сливочного крем-чиза и домашней карамелью.',
+                        tags: ['hit']
+                    },
+                    {
+                        id: 'ds-2',
+                        name: 'Круассан Малина-маскарпоне',
+                        weight: '150 г',
+                        price: 330,
+                        desc: 'Слоёный французский круассан с нежным кремом на основе маскарпоне и свежей малиной.',
+                        tags: ['hit']
+                    },
+                    {
+                        id: 'ds-3',
+                        name: 'Канле классика',
+                        weight: '60 г',
+                        price: 100,
+                        desc: 'Традиционный десерт из Бордо с хрустящей карамельной корочкой и нежной ванильно-заварной серединкой.',
+                        tags: []
+                    },
+                    {
+                        id: 'ds-4',
+                        name: 'Панакота с ванилью и клубникой',
+                        weight: '160 г',
+                        price: 500,
+                        desc: 'Нежнейший сливочный десерт с натуральной бурбонской ванилью и соусом из спелой клубники.',
+                        tags: ['gf']
+                    },
+                    {
+                        id: 'ds-5',
+                        name: 'Мусс шоколадный',
+                        weight: '140 г',
+                        price: 450,
+                        desc: 'Воздушный мусс на основе тёмного бельгийского шоколада с насыщенным бархатистым вкусом.',
+                        tags: ['gf']
+                    },
+                    {
+                        id: 'ds-6',
+                        name: 'Медовик',
+                        weight: '150 г',
+                        price: 350,
+                        desc: 'Тонкие ароматные коржи на горном кавказском мёде со сметанно-сливочным кремом.',
+                        tags: ['hit']
+                    },
+                    {
+                        id: 'ds-7',
+                        name: 'Морковный безглютеновый торт без белого сахара',
+                        weight: '170 г',
+                        price: 420,
+                        desc: 'Пряный бисквит на миндальной и рисовой муке с грецким орехом, корицей и нежным кремом на натуральном подсластителе.',
+                        tags: ['hit', 'gf', 'sugar-free']
+                    },
+                    {
+                        id: 'ds-8',
+                        name: 'Какао-боб с солёной карамелью и пеканом',
+                        weight: '140 г',
+                        price: 550,
+                        desc: 'Авторское пирожное с идеальным балансом сладости и лёгкой горчинки шоколада, ореховым пралине, солёной карамелью и пеканом.',
+                        tags: ['hit']
+                    },
+                    {
+                        id: 'ds-9',
+                        name: 'Кекс фисташковый',
+                        weight: '130 г',
+                        price: 350,
+                        desc: 'Влажный кекс на натуральной фисташковой пасте с хрустящей глазурью и дроблёной фисташкой.',
+                        tags: []
+                    }
+                ]
+            },
+            {
+                id: 'drinks',
+                title: 'Барное меню',
+                subtitle: 'Спешелти кофе, авторский раф на урбече, освежающие лимонады и смузи',
+                accent: '#36271C',
+                items: [
+                    {
+                        id: 'dr-1',
+                        name: 'Раф Урбеч',
+                        weight: '300 мл',
+                        price: 400,
+                        desc: 'Наш фирменный кофейный напиток на эспрессо, сливках и натуральном дагестанском ореховом урбече.',
+                        tags: ['hit', 'dagestan', 'gf']
+                    },
+                    {
+                        id: 'dr-2',
+                        name: 'Капучино',
+                        weight: '300 мл',
+                        price: 300,
+                        desc: 'Классический баланс эспрессо из 100% арабики и бархатистой молочной пенки.',
+                        tags: ['gf', 'sugar-free']
+                    },
+                    {
+                        id: 'dr-3',
+                        name: 'Бамбл',
+                        weight: '350 мл',
+                        price: 350,
+                        desc: 'Освежающий холодный напиток на основе свежевыжатого апельсинового сока, карамельного сиропа и двойного эспрессо.',
+                        tags: ['hit', 'gf']
+                    },
+                    {
+                        id: 'dr-4',
+                        name: 'Лимонад Щавелевый',
+                        weight: '400 мл',
+                        price: 300,
+                        desc: 'Бодрящий домашний лимонад из свежего щавеля, сока лимона и газированной воды.',
+                        tags: ['gf']
+                    },
+                    {
+                        id: 'dr-5',
+                        name: 'Лимонад Манго / Маракуйя',
+                        weight: '400 мл',
+                        price: 370,
+                        desc: 'Тропический лимонад на основе натурального пюре альфонсо манго и спелой маракуйи.',
+                        tags: ['gf']
+                    },
+                    {
+                        id: 'dr-6',
+                        name: 'Смузи Апельсин / Манго',
+                        weight: '350 мл',
+                        price: 460,
+                        desc: 'Густой витаминный смузи из свежего апельсина и спелого манго без добавления сахара.',
+                        tags: ['gf', 'sugar-free']
+                    }
+                ]
+            }
+        ];
+
+        // Словарь человекочитаемых бейджей для тегов
+        const TAG_LABELS = {
+            'hit': { text: 'Хит', bg: 'bg-terracotta-500/15 text-terracotta-700' },
+            'gf': { text: 'Без глютена', bg: 'bg-sage-100 text-sage-700' },
+            'sugar-free': { text: 'Без сахара', bg: 'bg-amber-100 text-amber-800' },
+            'dagestan': { text: 'Дагестан', bg: 'bg-cream-200 text-coffee-800' }
+        };
+
+        // ==========================================
+        // 2. СОСТОЯНИЕ ПРИЛОЖЕНИЯ (STATE)
+        // ==========================================
+        let state = {
+            cart: {}, // { itemId: quantity }
+            activeFilter: 'all',
+            searchQuery: '',
+            deliveryMode: 'delivery' // 'delivery' | 'pickup'
+        };
+
+        // Поиск объекта блюда по ID во всех категориях
+        function findItemById(itemId) {
+            for (const category of MENU_CATEGORIES) {
+                const found = category.items.find(item => item.id === itemId);
+                if (found) return found;
+            }
+            return null;
         }
 
-        const label = document.createElement("label");
-        label.innerHTML = `${field.label} ${field.required ? '<span class="req">*</span>' : ''}`;
-        group.appendChild(label);
+        // Загрузка корзины из localStorage с обработкой ошибок
+        function loadCartFromStorage() {
+            try {
+                const saved = localStorage.getItem(STORAGE_KEY);
+                if (saved) {
+                    const parsed = JSON.parse(saved);
+                    if (parsed && typeof parsed === 'object') {
+                        // Валидируем, что позиции ещё существуют в меню
+                        const validCart = {};
+                        for (const [id, qty] of Object.entries(parsed)) {
+                            if (findItemById(id) && Number.isInteger(qty) && qty > 0) {
+                                validCart[id] = qty;
+                            }
+                        }
+                        state.cart = validCart;
+                    }
+                }
+            } catch (e) {
+                console.warn('Не удалось прочитать корзину из localStorage:', e);
+            }
+        }
 
-        if (field.type === "select") {
-            const select = document.createElement("select");
-            select.name = field.id;
-            if (field.required) select.required = true;
-            select.innerHTML = `<option value="" disabled selected>Выберите из списка...</option>` +
-                field.options.map(opt => `<option value="${opt}">${opt}</option>`).join("");
-            group.appendChild(select);
-        } 
-        else if (field.type === "chips") {
-            const chipsDiv = document.createElement("div");
-            chipsDiv.className = "chips-group";
-            field.options.forEach((opt, idx) => {
-                const uid = `${field.id}_${idx}`;
-                chipsDiv.innerHTML += `
-                    <div>
-                        <input type="radio" id="${uid}" name="${field.id}" value="${opt}" class="chip-input" ${field.required && idx === 0 ? "required" : ""}>
-                        <label for="${uid}" class="chip-label">${opt}</label>
+        // Сохранение корзины в localStorage
+        function saveCartToStorage() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(state.cart));
+            } catch (e) {
+                console.warn('Не удалось сохранить корзину в localStorage:', e);
+            }
+        }
+
+        // ==========================================
+        // 3. РЕНДЕРИНГ НАВИГАЦИИ И КАТАЛОГА МЕНЮ
+        // ==========================================
+        function renderCategoryNav() {
+            const navContainer = document.getElementById('category-nav');
+            navContainer.innerHTML = MENU_CATEGORIES.map((cat, idx) => `
+                <a href="#cat-${cat.id}" data-cat-link="${cat.id}"
+                   class="cat-nav-link whitespace-nowrap px-3.5 py-1.5 rounded-xl transition-all ${idx === 0 ? 'bg-terracotta-500 text-white font-semibold shadow-xs' : 'text-coffee-800 hover:bg-cream-200/70'}">
+                    ${cat.title}
+                </a>
+            `).join('');
+        }
+
+        function renderMenu() {
+            const container = document.getElementById('menu-container');
+            const emptyState = document.getElementById('empty-search-state');
+            const query = state.searchQuery.trim().toLowerCase();
+            let totalVisibleItems = 0;
+
+            const htmlSections = MENU_CATEGORIES.map(category => {
+                // Фильтруем блюда категории по тегу и поисковому запросу
+                const filteredItems = category.items.filter(item => {
+                    const matchesFilter = state.activeFilter === 'all' || item.tags.includes(state.activeFilter);
+                    const matchesSearch = !query || 
+                        item.name.toLowerCase().includes(query) || 
+                        item.desc.toLowerCase().includes(query);
+                    return matchesFilter && matchesSearch;
+                });
+
+                if (filteredItems.length === 0) return '';
+                totalVisibleItems += filteredItems.length;
+
+                const cardsHtml = filteredItems.map(item => {
+                    const qtyInCart = state.cart[item.id] || 0;
+                    const badgesHtml = item.tags.map(tag => {
+                        const info = TAG_LABELS[tag];
+                        return info ? `<span class="px-2 py-0.5 rounded-md text-[11px] font-semibold ${info.bg}">${info.text}</span>` : '';
+                    }).join('');
+
+                    return `
+                        <article class="bg-white rounded-3xl border border-cream-200 p-5 flex flex-col justify-between hover:border-terracotta-500/40 hover:shadow-md transition-all animate-fade-up">
+                            <div>
+                                <!-- Верхняя полоса с тегами и граммовкой -->
+                                <div class="flex items-center justify-between gap-2 mb-3">
+                                    <div class="flex flex-wrap gap-1.5">
+                                        ${badgesHtml}
+                                    </div>
+                                    <span class="text-xs font-medium text-coffee-700 bg-cream-100 px-2.5 py-1 rounded-lg shrink-0">
+                                        ${item.weight}
+                                    </span>
+                                </div>
+
+                                <h3 class="font-serif text-lg sm:text-xl font-bold text-coffee-900 leading-snug">
+                                    ${item.name}
+                                </h3>
+                                <p class="text-xs sm:text-sm text-coffee-700 mt-2 leading-relaxed">
+                                    ${item.desc}
+                                </p>
+                            </div>
+
+                            <!-- Нижняя панель с ценой и управлением количеством -->
+                            <div class="mt-5 pt-4 border-t border-cream-100 flex items-center justify-between gap-3">
+                                <span class="text-lg sm:text-xl font-bold text-coffee-900">${item.price} ₽</span>
+                                
+                                ${qtyInCart === 0 ? `
+                                    <button type="button" onclick="updateCartItem('${item.id}', 1)"
+                                            class="inline-flex items-center gap-1.5 bg-cream-100 hover:bg-terracotta-500 text-coffee-900 hover:text-white font-semibold text-sm px-4 py-2 rounded-xl transition-colors cursor-pointer">
+                                        <span>+ В корзину</span>
+                                    </button>
+                                ` : `
+                                    <div class="inline-flex items-center gap-2 bg-terracotta-500 text-white rounded-xl p-1 shadow-xs">
+                                        <button type="button" onclick="updateCartItem('${item.id}', -1)" aria-label="Уменьшить"
+                                                class="w-7 h-7 rounded-lg hover:bg-terracotta-600 flex items-center justify-center font-bold transition-colors cursor-pointer">
+                                            −
+                                        </button>
+                                        <span class="min-w-[20px] text-center text-sm font-bold">${qtyInCart}</span>
+                                        <button type="button" onclick="updateCartItem('${item.id}', 1)" aria-label="Увеличить"
+                                                class="w-7 h-7 rounded-lg hover:bg-terracotta-600 flex items-center justify-center font-bold transition-colors cursor-pointer">
+                                            +
+                                        </button>
+                                    </div>
+                                `}
+                            </div>
+                        </article>
+                    `;
+                }).join('');
+
+                return `
+                    <section id="cat-${category.id}" class="menu-section space-y-5">
+                        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-cream-200 pb-3">
+                            <div>
+                                <h2 class="font-serif text-2xl sm:text-3xl font-bold text-coffee-900">${category.title}</h2>
+                                <p class="text-xs sm:text-sm text-coffee-700 mt-1">${category.subtitle}</p>
+                            </div>
+                            <span class="text-xs font-semibold text-coffee-700 bg-cream-200/60 px-3 py-1 rounded-full self-start sm:self-auto">
+                                ${filteredItems.length} поз.
+                            </span>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                            ${cardsHtml}
+                        </div>
+                    </section>
+                `;
+            }).join('');
+
+            container.innerHTML = htmlSections;
+            emptyState.classList.toggle('hidden', totalVisibleItems > 0);
+        }
+
+        // ==========================================
+        // 4. УПРАВЛЕНИЕ КОРЗИНОЙ И РАСЧЁТАМИ
+        // ==========================================
+        function updateCartItem(itemId, delta) {
+            const item = findItemById(itemId);
+            if (!item) return;
+
+            const currentQty = state.cart[itemId] || 0;
+            const nextQty = currentQty + delta;
+
+            if (nextQty <= 0) {
+                delete state.cart[itemId];
+            } else {
+                state.cart[itemId] = nextQty;
+                if (delta > 0 && currentQty === 0) {
+                    showToast(`«${item.name}» добавлено в корзину`);
+                }
+            }
+
+            saveCartToStorage();
+            renderMenu();
+            renderCartUI();
+        }
+
+        function getCartTotals() {
+            let totalCount = 0;
+            let subtotal = 0;
+
+            for (const [id, qty] of Object.entries(state.cart)) {
+                const item = findItemById(id);
+                if (item) {
+                    totalCount += qty;
+                    subtotal += item.price * qty;
+                }
+            }
+
+            const deliveryCost = (state.deliveryMode === 'delivery' && subtotal > 0 && subtotal < FREE_DELIVERY_THRESHOLD)
+                ? DELIVERY_FEE
+                : 0;
+
+            return {
+                totalCount,
+                subtotal,
+                deliveryCost,
+                grandTotal: subtotal + deliveryCost
+            };
+        }
+
+        function renderCartUI() {
+            const { totalCount, subtotal, deliveryCost, grandTotal } = getCartTotals();
+
+            // Обновляем счетчики в шапке и мобильной плавающей панели
+            document.getElementById('header-cart-count').textContent = totalCount;
+            document.getElementById('header-cart-total').textContent = `${subtotal.toLocaleString('ru-RU')} ₽`;
+            
+            const mobileBar = document.getElementById('mobile-floating-cart');
+            if (totalCount > 0) {
+                mobileBar.classList.remove('hidden');
+                document.getElementById('mobile-cart-badge').textContent = totalCount;
+                document.getElementById('mobile-cart-total').textContent = `${subtotal.toLocaleString('ru-RU')} ₽`;
+            } else {
+                mobileBar.classList.add('hidden');
+            }
+
+            // Переключение пустого/заполненного вида внутри drawer
+            const emptyView = document.getElementById('cart-empty-view');
+            const itemsList = document.getElementById('cart-items-list');
+            const checkoutSection = document.getElementById('checkout-form-section');
+            const cartFooter = document.getElementById('cart-footer');
+            const freeDeliveryBanner = document.getElementById('free-delivery-banner');
+
+            if (totalCount === 0) {
+                emptyView.classList.remove('hidden');
+                itemsList.innerHTML = '';
+                checkoutSection.classList.add('hidden');
+                cartFooter.classList.add('hidden');
+                freeDeliveryBanner.classList.add('hidden');
+                return;
+            }
+
+            emptyView.classList.add('hidden');
+            checkoutSection.classList.remove('hidden');
+            cartFooter.classList.remove('hidden');
+
+            // Рендерим список позиций в корзине
+            itemsList.innerHTML = Object.entries(state.cart).map(([id, qty]) => {
+                const item = findItemById(id);
+                if (!item) return '';
+                return `
+                    <div class="bg-white p-3.5 rounded-2xl border border-cream-200 flex items-center justify-between gap-3">
+                        <div class="min-w-0 flex-1">
+                            <p class="font-semibold text-sm text-coffee-900 truncate">${item.name}</p>
+                            <p class="text-xs text-coffee-700">${item.weight} · ${item.price} ₽ / шт.</p>
+                        </div>
+                        <div class="flex items-center gap-2 shrink-0">
+                            <div class="inline-flex items-center bg-cream-100 rounded-xl p-1">
+                                <button type="button" onclick="updateCartItem('${item.id}', -1)"
+                                        class="w-6 h-6 rounded-lg hover:bg-cream-200 text-coffee-900 font-bold text-sm cursor-pointer">−</button>
+                                <span class="w-6 text-center text-xs font-bold text-coffee-900">${qty}</span>
+                                <button type="button" onclick="updateCartItem('${item.id}', 1)"
+                                        class="w-6 h-6 rounded-lg hover:bg-cream-200 text-coffee-900 font-bold text-sm cursor-pointer">+</button>
+                            </div>
+                            <span class="w-16 text-right font-bold text-sm text-coffee-900">
+                                ${(item.price * qty).toLocaleString('ru-RU')} ₽
+                            </span>
+                        </div>
                     </div>
                 `;
-            });
-            group.appendChild(chipsDiv);
-        } 
-        else if (field.type === "textarea") {
-            const ta = document.createElement("textarea");
-            ta.name = field.id;
-            ta.placeholder = field.placeholder || "";
-            if (field.required) ta.required = true;
-            group.appendChild(ta);
-        } 
-        else {
-            const input = document.createElement("input");
-            input.type = field.type;
-            input.name = field.id;
-            input.placeholder = field.placeholder || "";
-            if (field.required) input.required = true;
-            group.appendChild(input);
+            }).join('');
+
+            // Информер бесплатной доставки
+            if (state.deliveryMode === 'delivery') {
+                freeDeliveryBanner.classList.remove('hidden');
+                if (subtotal >= FREE_DELIVERY_THRESHOLD) {
+                    freeDeliveryBanner.innerHTML = '🎉 Ура! Для вашего заказа действует <strong>бесплатная доставка</strong> по Каспийску.';
+                } else {
+                    const diff = FREE_DELIVERY_THRESHOLD - subtotal;
+                    freeDeliveryBanner.innerHTML = `Добавьте блюд ещё на <strong>${diff.toLocaleString('ru-RU')} ₽</strong> для бесплатной доставки по Каспийску.`;
+                }
+            } else {
+                freeDeliveryBanner.classList.add('hidden');
+            }
+
+            // Итоговые суммы
+            document.getElementById('summary-subtotal').textContent = `${subtotal.toLocaleString('ru-RU')} ₽`;
+            const deliveryRow = document.getElementById('summary-delivery-row');
+            if (state.deliveryMode === 'delivery') {
+                deliveryRow.classList.remove('hidden');
+                document.getElementById('summary-delivery').textContent = deliveryCost === 0 ? 'Бесплатно (0 ₽)' : `${deliveryCost} ₽`;
+            } else {
+                deliveryRow.classList.add('hidden');
+            }
+            document.getElementById('summary-total').textContent = `${grandTotal.toLocaleString('ru-RU')} ₽`;
         }
 
-        container.appendChild(group);
-    });
+        // ==========================================
+        // 5. ФОРМИРОВАНИЕ СООБЩЕНИЯ ДЛЯ WHATSAPP
+        // ==========================================
+        function buildOrderMessageText() {
+            const name = document.getElementById('order-name').value.trim();
+            const phone = document.getElementById('order-phone').value.trim();
+            const address = document.getElementById('order-address').value.trim();
+            const comment = document.getElementById('order-comment').value.trim();
 
-    document.getElementById("dynamic-form").addEventListener("submit", async (e) => {
-        e.preventDefault();
-        const btn = document.getElementById("submit-btn");
-        btn.disabled = true;
-        btn.textContent = "Отправка...";
+            if (!name || !phone) {
+                showToast('Пожалуйста, укажите ваше имя и телефон');
+                return null;
+            }
+            if (state.deliveryMode === 'delivery' && !address) {
+                showToast('Укажите адрес доставки по Каспийску');
+                return null;
+            }
 
-        const formData = new FormData(e.target);
-        const answers = [];
+            const { subtotal, deliveryCost, grandTotal } = getCartTotals();
+            const lines = [
+                'Здравствуйте! Хочу оформить заказ в кафе «Тепло» (Каспийск):',
+                ''
+            ];
 
-        FORM_FIELDS.forEach(field => {
-            let val = formData.get(field.id);
-            if (field.type === "checkbox") val = val ? "Да" : "Нет";
-            answers.push({ label: field.label, value: val || "—" });
+            let idx = 1;
+            for (const [id, qty] of Object.entries(state.cart)) {
+                const item = findItemById(id);
+                if (item) {
+                    lines.push(`${idx}. ${item.name} (${item.weight}) × ${qty} шт. = ${item.price * qty} ₽`);
+                    idx++;
+                }
+            }
+
+            lines.push('');
+            lines.push(`Сумма блюд: ${subtotal} ₽`);
+            if (state.deliveryMode === 'delivery') {
+                lines.push(`Способ получения: Доставка по Каспийску (${deliveryCost === 0 ? 'бесплатно' : deliveryCost + ' ₽'})`);
+                lines.push(`Адрес: ${address}`);
+            } else {
+                lines.push('Способ получения: Самовывоз (г. Каспийск, ул. Ленина, 27а)');
+            }
+            lines.push(`ИТОГО: ${grandTotal} ₽`);
+            lines.push('');
+            lines.push(`Имя: ${name}`);
+            lines.push(`Телефон: ${phone}`);
+            if (comment) {
+                lines.push(`Комментарий: ${comment}`);
+            }
+
+            return lines.join('\n');
+        }
+
+        // ==========================================
+        // 6. УПРАВЛЕНИЕ DRAWER, ФИЛЬТРАМИ И СОБЫТИЯМИ
+        // ==========================================
+        const cartDrawer = document.getElementById('cart-drawer');
+        const cartBackdrop = document.getElementById('cart-backdrop');
+
+        function openCartDrawer() {
+            cartBackdrop.classList.remove('hidden');
+            cartDrawer.classList.remove('translate-x-full');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeCartDrawer() {
+            cartDrawer.classList.add('translate-x-full');
+            cartBackdrop.classList.add('hidden');
+            document.body.style.overflow = '';
+        }
+
+        let toastTimer = null;
+        function showToast(message) {
+            const toast = document.getElementById('toast-notification');
+            document.getElementById('toast-message').textContent = message;
+            toast.classList.remove('opacity-0', 'pointer-events-none');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.add('opacity-0', 'pointer-events-none');
+            }, 2600);
+        }
+
+        // Подсветка активной вкладки категории при прокрутке
+        function setupScrollSpy() {
+            window.addEventListener('scroll', () => {
+                const sections = document.querySelectorAll('.menu-section');
+                let currentId = '';
+                const scrollPos = window.scrollY + 170;
+
+                sections.forEach(sec => {
+                    if (sec.offsetTop <= scrollPos) {
+                        currentId = sec.id.replace('cat-', '');
+                    }
+                });
+
+                if (currentId) {
+                    document.querySelectorAll('.cat-nav-link').forEach(link => {
+                        const isActive = link.dataset.catLink === currentId;
+                        if (isActive) {
+                            link.classList.add('bg-terracotta-500', 'text-white', 'font-semibold', 'shadow-xs');
+                            link.classList.remove('text-coffee-800', 'hover:bg-cream-200/70');
+                        } else {
+                            link.classList.remove('bg-terracotta-500', 'text-white', 'font-semibold', 'shadow-xs');
+                            link.classList.add('text-coffee-800', 'hover:bg-cream-200/70');
+                        }
+                    });
+                }
+            }, { passive: true });
+        }
+
+        // Инициализация всех обработчиков после загрузки DOM
+        document.addEventListener('DOMContentLoaded', () => {
+            loadCartFromStorage();
+            renderCategoryNav();
+            renderMenu();
+            renderCartUI();
+            setupScrollSpy();
+
+            // Открытие / закрытие корзины
+            document.getElementById('open-cart-btn').addEventListener('click', openCartDrawer);
+            document.getElementById('close-cart-btn').addEventListener('click', closeCartDrawer);
+            cartBackdrop.addEventListener('click', closeCartDrawer);
+
+            // Очистка корзины
+            document.getElementById('clear-cart-btn').addEventListener('click', () => {
+                state.cart = {};
+                saveCartToStorage();
+                renderMenu();
+                renderCartUI();
+                showToast('Корзина очищена');
+            });
+
+            // Поиск по блюдам
+            const searchInput = document.getElementById('search-input');
+            const clearSearchBtn = document.getElementById('clear-search-btn');
+
+            searchInput.addEventListener('input', (e) => {
+                state.searchQuery = e.target.value;
+                clearSearchBtn.classList.toggle('hidden', !state.searchQuery);
+                renderMenu();
+            });
+
+            clearSearchBtn.addEventListener('click', () => {
+                state.searchQuery = '';
+                searchInput.value = '';
+                clearSearchBtn.classList.add('hidden');
+                renderMenu();
+            });
+
+            // Фильтры по тегам
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    state.activeFilter = btn.dataset.filter;
+                    document.querySelectorAll('.filter-btn').forEach(b => {
+                        b.classList.remove('bg-coffee-900', 'text-white', 'font-semibold');
+                        b.classList.add('bg-cream-100', 'text-coffee-800', 'font-medium');
+                    });
+                    btn.classList.remove('bg-cream-100', 'text-coffee-800', 'font-medium');
+                    btn.classList.add('bg-coffee-900', 'text-white', 'font-semibold');
+                    renderMenu();
+                });
+            });
+
+            // Сброс фильтров из пустого состояния
+            document.getElementById('reset-filters-btn').addEventListener('click', () => {
+                state.activeFilter = 'all';
+                state.searchQuery = '';
+                searchInput.value = '';
+                clearSearchBtn.classList.add('hidden');
+                document.querySelector('[data-filter="all"]').click();
+            });
+
+            // Переключение Доставка / Самовывоз
+            document.querySelectorAll('.delivery-mode-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    state.deliveryMode = btn.dataset.mode;
+                    document.querySelectorAll('.delivery-mode-btn').forEach(b => {
+                        b.classList.remove('bg-white', 'text-coffee-900', 'font-bold', 'shadow-xs');
+                        b.classList.add('text-coffee-700', 'font-semibold');
+                    });
+                    btn.classList.remove('text-coffee-700', 'font-semibold');
+                    btn.classList.add('bg-white', 'text-coffee-900', 'font-bold', 'shadow-xs');
+
+                    const isDelivery = state.deliveryMode === 'delivery';
+                    document.getElementById('delivery-address-wrapper').classList.toggle('hidden', !isDelivery);
+                    document.getElementById('pickup-info-wrapper').classList.toggle('hidden', isDelivery);
+                    renderCartUI();
+                });
+            });
+
+            // Отправка заказа в WhatsApp
+            document.getElementById('send-whatsapp-btn').addEventListener('click', () => {
+                const messageText = buildOrderMessageText();
+                if (!messageText) return;
+                const encoded = encodeURIComponent(messageText);
+                window.open(`https://wa.me/${WHATSAPP_PHONE}?text=${encoded}`, '_blank', 'noopener,noreferrer');
+            });
+
+            // Копирование текста заказа в буфер обмена
+            document.getElementById('copy-order-btn').addEventListener('click', () => {
+                const messageText = buildOrderMessageText();
+                if (!messageText) return;
+                const tempTextarea = document.createElement('textarea');
+                tempTextarea.value = messageText;
+                document.body.appendChild(tempTextarea);
+                tempTextarea.select();
+                try {
+                    document.execCommand('copy');
+                    showToast('Текст заказа скопирован в буфер обмена');
+                } catch (err) {
+                    showToast('Не удалось скопировать текст');
+                }
+                document.body.removeChild(tempTextarea);
+            });
+
+            // Форма предзаказа свежего хлеба
+            document.getElementById('bread-form').addEventListener('submit', (e) => {
+                e.preventDefault();
+                const name = document.getElementById('bread-name').value.trim();
+                const phone = document.getElementById('bread-phone').value.trim();
+                const breadType = document.getElementById('bread-type').value;
+                const timeInfo = document.getElementById('bread-time').value.trim() || 'К ближайшей выпечке';
+
+                const text = [
+                    'Здравствуйте! Хочу оформить предзаказ свежего хлеба в пекарне «Тепло»:',
+                    `• Позиция: ${breadType}`,
+                    `• Количество и время: ${timeInfo}`,
+                    `• Имя: ${name}`,
+                    `• Телефон: ${phone}`
+                ].join('\n');
+
+                window.open(`https://wa.me/${WHATSAPP_PHONE}?text=${encodeURIComponent(text)}`, '_blank', 'noopener,noreferrer');
+            });
         });
-
-        try {
-            const res = await fetch(CONFIG.apiUrl, {
-                method: "POST",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({
-                    form_name: CONFIG.formName,
-                    answers: answers
-                })
-            });
-
-            if (!res.ok) throw new Error("Ошибка сервера");
-
-            document.getElementById("dynamic-form").style.display = "none";
-            document.getElementById("success-screen").style.display = "block";
-        } catch (err) {
-            alert("Не удалось отправить заявку. Проверьте соединение или настройки сервера.");
-            btn.disabled = false;
-            btn.textContent = "Отправить заявку";
-        }
-    });
-</script>
+    </script>
 </body>
 </html>
